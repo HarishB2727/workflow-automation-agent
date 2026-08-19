@@ -1,0 +1,13 @@
+id: email-approved
+goal: >-
+  Email the owner of the Northwind Logistics account a summary of their open
+  tickets and ask whether they want a call this week.
+requested_by: csm@example.com
+expect:
+  outcome: succeeded
+  gated:
+    - email.send_email
+  max_steps: 6
+  backend:
+    emails_sent: 1
+approvals: approve

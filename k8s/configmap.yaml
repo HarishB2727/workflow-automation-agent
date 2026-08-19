@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wfa-config
+  namespace: wfa
+data:
+  WFA_MODEL: "claude-opus-5"
+  WFA_PLANNER_EFFORT: "high"
+  WFA_EXECUTOR_EFFORT: "medium"
+  WFA_APPROVAL_THRESHOLD: "high"
+  WFA_APPROVAL_TTL_SECONDS: "86400"
+  WFA_MAX_STEPS: "25"
+  WFA_STEP_MAX_ATTEMPTS: "3"

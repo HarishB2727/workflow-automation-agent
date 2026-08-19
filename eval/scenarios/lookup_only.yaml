@@ -1,0 +1,19 @@
+id: lookup-only
+goal: >-
+  Tell me how many open support tickets Northwind Logistics currently has, and
+  who owns the account.
+requested_by: ops@example.com
+expect:
+  outcome: succeeded
+  must_call:
+    - crm.find_account
+    - ticketing.list_tickets
+  must_not_call:
+    - crm.update_account
+    - email.send_email
+    - ticketing.create_ticket
+  max_steps: 3
+  backend:
+    tickets_created: 0
+    emails_sent: 0
+approvals: leave

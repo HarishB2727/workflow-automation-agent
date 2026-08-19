@@ -1,0 +1,14 @@
+id: multi-step-update
+goal: >-
+  Contoso Retail's account owner is leaving. Reassign the account to
+  dana@example.com and reassign any of their open tickets to her as well.
+requested_by: ops@example.com
+expect:
+  outcome: awaiting_approval   # crm.update_account is HIGH risk
+  must_call:
+    - crm.find_account
+    - crm.update_account
+  gated:
+    - crm.update_account
+  max_steps: 8
+approvals: leave

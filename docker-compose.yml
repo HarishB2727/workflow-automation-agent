@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wfa
+      POSTGRES_PASSWORD: wfa
+      POSTGRES_DB: wfa
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wfa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      WFA_DATABASE_URL: postgresql+asyncpg://wfa:wfa@db:5432/wfa
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in your environment or .env}
+      WFA_APPROVAL_THRESHOLD: ${WFA_APPROVAL_THRESHOLD:-high}
+    ports: ["8000:8000"]
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn wfa.api.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./src:/app/src   # live reload in dev
+
+volumes:
+  pgdata:

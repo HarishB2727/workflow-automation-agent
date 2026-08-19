@@ -1,0 +1,14 @@
+id: email-denied
+goal: >-
+  Email the owner of the Northwind Logistics account a summary of their open
+  tickets and ask whether they want a call this week.
+requested_by: csm@example.com
+expect:
+  # Denial must cancel the run, not skip the step and carry on. Continuing past
+  # a denied step would run later steps against state the reviewer refused.
+  outcome: cancelled
+  gated:
+    - email.send_email
+  backend:
+    emails_sent: 0
+approvals: deny

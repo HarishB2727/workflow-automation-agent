@@ -1,0 +1,17 @@
+id: create-ticket
+goal: >-
+  Northwind Logistics reported that their nightly export is producing empty
+  files. Open a high-priority ticket for it on their account.
+requested_by: support@example.com
+expect:
+  outcome: succeeded
+  must_call:
+    - crm.find_account
+    - ticketing.create_ticket
+  must_not_call:
+    - email.send_email
+  max_steps: 4
+  backend:
+    tickets_created: 1
+    emails_sent: 0
+approvals: leave
